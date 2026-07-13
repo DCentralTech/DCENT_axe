@@ -7,19 +7,46 @@
 [![Hardware License: CERN-OHL-S-2.0](https://img.shields.io/badge/Hardware-CERN--OHL--S--2.0-1f6feb)](LICENSE-HARDWARE)
 [![Firmware License: GPL-3.0](https://img.shields.io/badge/Firmware-GPL--3.0-3fb950)](https://github.com/DCentralTech/DCENT_OS)
 [![Status: Open-Hardware Design (Pre-Fabrication)](https://img.shields.io/badge/status-open--hardware%20design%20(pre--fab)-d29922)](#-honest-status--roadmap)
-[![Manufacturing: JLCPCB-buildable](https://img.shields.io/badge/manufacturing-JLCPCB--buildable-8957e5)](#-manufacturing--the-salvage-moat)
+[![Manufacturing: JLCPCB-targeted](https://img.shields.io/badge/manufacturing-JLCPCB--targeted-8957e5)](#-manufacturing--the-salvage-moat)
 [![By D-Central Technologies](https://img.shields.io/badge/by-D--Central%20Technologies-f7931a)](https://d-central.tech/)
 [![Made in Laval, Québec](https://img.shields.io/badge/made%20in-Laval%2C%20Qu%C3%A9bec%20%F0%9F%87%A8%F0%9F%87%A6-da3633)](https://d-central.tech/)
-
-**Open-source DIY Bitcoin miner · Bitaxe alternative · salvaged-ASIC home miner · solo/lottery mining space heater · off-grid LoRa mesh · BM1397 / BM1398 / BM1366 / BM1368 / BM1370 / BM1362 · ESP32-S3 · KiCad open hardware**
 
 </div>
 
 ---
 
+> ## ⚠️ Design-stage — no hardware exists yet
+>
+> **DCENT_axe has not been fabricated, and no DCENT_axe board has ever mined a share.** This repository holds open-hardware **design files** at the pre-fabrication stage. The mechanical contract, BOM, and common-platform schematic are locked; KiCad layout, first-article fabrication, and live bring-up are the work still ahead. **Every hashrate, efficiency, cost, and certification figure in this repo is a design target, not a measurement** — nothing is final until a fabricated board mines a real accepted share.
+
+---
+
+Built by the **Mining Hackers** at [D-Central Technologies](https://d-central.tech/) — Canada's leading
+Bitcoin mining technology company since 2016, based in Laval, Québec. 2,500+ miners repaired,
+400+ products shipped. This is the bench we use ourselves, released so every operator can own, repair,
+and understand their own hardware.
+
+### The communication layer is the next frontier of decentralization
+
+For too long, Bitcoiners focused decentralization on a single layer — the network. But decentralization
+is many shades of many layers: compute, power, tools, **and communication**. Every DCENT_axe ships a
+LoRa mesh radio onboard — an off-grid voice for your miner with no Wi-Fi, no internet, no cloud relay.
+Each board is one node in a mesh that nobody can switch off.
+
+**We've been mesh-network proponents since 2012.** That conviction is no longer buried in the
+hardware — it's central to the product, and it's 100% open source. Every DCENT_axe is a real weapon in
+the arsenal of any cypherpunk who believes sovereignty must be decentralized at every layer.
+
+Send a raven.
+
+> 📖 The full story — decentralize every layer, the communication layer, mesh since 2012, a weapon in
+> the cypherpunk arsenal — is in [`MANIFESTO.md`](MANIFESTO.md).
+
+---
+
 ## What is DCENT_axe?
 
-**DCENT_axe is D-Central Technologies' own open-source Bitcoin micro-miner — a complete open-hardware product line, not "just another Bitaxe firmware fork."** It is the home/solo counterpart to our industrial [DCENT_OS](https://github.com/DCentralTech/DCENT_OS) firmware: a family of D-Central-branded, **salvage-fed, JLCPCB-buildable, Bitaxe-class boards** that span six chip generations — **BM1397 / BM1398 / BM1366 / BM1368 / BM1370 / BM1362** — across three frozen form factors (**Single**, **Quad**, **Hex**).
+**DCENT_axe is D-Central Technologies' own open-source Bitcoin micro-miner — a complete open-hardware product line, not "just another Bitaxe firmware fork."** It is the home/solo counterpart to our industrial [DCENT_OS](https://github.com/DCentralTech/DCENT_OS) firmware: a family of D-Central-branded, **salvage-fed, JLCPCB-targeted, Bitaxe-class boards** with a six-generation hardware roadmap — **BM1397 / BM1398 / BM1366 / BM1368 / BM1370 / BM1362** — across three frozen form factors (**Single**, **Quad**, **Hex**). Firmware-supported mining targets today are BM1397 / BM1366 / BM1368 / BM1370; BM1398 and BM1362 remain first-article validation targets.
 
 The product is built around one idea the rest of the DIY-miner ecosystem doesn't have:
 
@@ -33,8 +60,8 @@ This repository holds the **open-hardware design files** (KiCad projects, the bi
 
 ## Table of Contents
 
+- [Credits & prior art — standing on the shoulders of giants](#-credits--prior-art--standing-on-the-shoulders-of-giants)
 - [Why DCENT_axe](#why-dcent_axe)
-- [DCENT_axe vs. the field](#dcent_axe-vs-the-field)
 - [The product line — three form factors × six chips](#-the-product-line--three-form-factors--six-chips)
 - [The differentiator — LoRa mesh on every board](#-the-differentiator--lora-mesh-on-every-board)
 - [The shared platform & the BAP accessory port](#-the-shared-platform--the-bap-accessory-port)
@@ -44,10 +71,23 @@ This repository holds the **open-hardware design files** (KiCad projects, the bi
 - [Honest status & roadmap](#-honest-status--roadmap)
 - [Repository layout](#-repository-layout)
 - [Build & verify (the toolchain)](#-build--verify-the-toolchain)
-- [The D-Central open-source ecosystem](#-the-d-central-open-source-ecosystem)
+- [The D-Central open-source Bitcoin mining ecosystem](#the-d-central-open-source-bitcoin-mining-ecosystem)
 - [Governance & contributing](#-governance--contributing)
 - [Licensing, certification & legal](#-licensing-certification--legal)
 - [About D-Central Technologies](#-about-d-central-technologies)
+
+---
+
+## 🙏 Credits & prior art — standing on the shoulders of giants
+
+**DCENT_axe did not invent the open-source Bitcoin micro-miner. It stands on the shoulders of the people and communities who did — and we want that stated plainly, up front:**
+
+- **[Bitaxe](https://bitaxe.org/) was created by [Skot9000 (Skot Croshere)](https://github.com/skot)** — the world's first fully open-source Bitcoin ASIC miner, given away under CERN-OHL. DCENT_axe is a Bitaxe-**class** board: it deliberately reuses the ESP32-S3 + BM13xx design language Skot pioneered so the community's knowledge carries straight over. Hardware repo: [`github.com/skot/bitaxe`](https://github.com/skot/bitaxe).
+- **[Open Source Miners United (OSMU)](https://osmu.wiki/)** — the community ([Discord](https://discord.gg/osmu)) that stewards Bitaxe, NerdAxe/NerdQAxe, NerdMiner and the wider open-mining ecosystem, and the reference point for everything in this class.
+- **[ESP-Miner / AxeOS](https://github.com/skot/esp-miner)** — the open firmware whose drivers, register maps, and web tooling first made an ESP32 talk to a Bitmain ASIC.
+- **[Meshtastic](https://meshtastic.org/) and the wider LoRa ecosystem** — the mesh foundations the DCENT_axe radio layer builds on.
+
+Our contribution sits *on top* of that work: an onboard LoRa mesh radio, a universal accessory bus, a salvaged-ASIC supply chain, and the DCENT_OS-for-ESP firmware. If we've mis-credited anyone or missed a project we should acknowledge, please open an issue — getting the credit right matters more to us than the marketing.
 
 ---
 
@@ -55,34 +95,11 @@ This repository holds the **open-hardware design files** (KiCad projects, the bi
 
 The DIY Bitcoin-miner scene (Bitaxe, NerdAxe, NerdQAxe, the ESP-Miner/AxeOS firmware family) proved that a single hand-builder can run real SHA-256 silicon at home. DCENT_axe takes that proof and re-engineers it as a **manufacturable, sovereign, salvage-fed product line** — built by a company that has repaired thousands of these chips.
 
-| The home-miner problem | The DCENT_axe answer |
-|---|---|
-| New ASICs cost $12–50/chip and feed e-waste | **Salvaged, graded ASICs** pulled from dead S17/T17 donors — ~$0–2/chip from a 2,500+ repaired-miner moat |
-| One board = one chip generation, one heatsink, one case | **Universal mechanical contract** — one heatsink/case fits every chip per form factor; a new chip is a *re-skin*, not a respin |
-| Wi-Fi-only telemetry dies the moment your network does | **Onboard SX1262 LoRa mesh** on *every* board — off-grid telemetry, block beacons, owner-gated control |
-| Closed firmware, mandatory dev fees, cloud lock-in | **GPL-3.0 firmware, zero forced dev fee, 100% local** — runs [DCENT_OS for ESP](https://github.com/DCentralTech/DCENT_OS) with a built-in AI/MCP control server |
-| "Open source" that you still can't actually build | **CERN-OHL-S-2.0 open hardware** with the *real* JLCPCB toolchain, LCSC part numbers, and an honest DFM cost model in-repo |
-| A space heater that screams from boot | **Cut-hash-before-noise** safety posture inherited from the DCENT_OS line |
+What DCENT_axe *intends* to add on top of the proven Bitaxe-class formula (all of it design-stage, none of it yet measured on hardware): **salvaged, graded ASICs** pulled from dead S17/T17 donors instead of new $12–50 chips; a **universal mechanical contract** so one heatsink and case fit every chip generation; an **onboard SX1262 LoRa mesh** on every board for off-grid telemetry; **GPL-3.0 firmware with zero forced dev fee**; and a **CERN-OHL-S-2.0** design published with the real JLCPCB toolchain and LCSC part numbers so it is actually buildable.
 
-**The market differentiator in one sentence:** the cheapest fully-JLCPCB-assembled Bitaxe-class board you can build *except* the hand-soldered salvaged ASIC — with a LoRa mesh radio and a universal accessory bus that nothing else in the category ships.
+**The market differentiator in one sentence:** designed to be the cheapest fully-JLCPCB-assembled Bitaxe-class board you can build *except* the hand-soldered salvaged ASIC — with a LoRa mesh radio and a universal accessory bus that nothing else in the category ships. *(Cost target — gated on a live JLCPCB quote and first-article fabrication; see Honest Status.)*
 
----
-
-## DCENT_axe vs. the field
-
-| | **DCENT_axe** | Bitaxe (Ultra/Supra/Gamma) | NerdQAxe++ | NerdMiner |
-|---|---|---|---|---|
-| ASIC mining | ✅ BM1397→BM1362 (6 gens) | ✅ single gen per board | ✅ 4× | ❌ ESP32 CPU lottery (not an ASIC) |
-| Open hardware | ✅ CERN-OHL-S-2.0 | ✅ | ✅ | ✅ |
-| Open firmware | ✅ GPL-3.0 (DCENT_OS for ESP) | ✅ ESP-Miner/AxeOS | ✅ | ✅ |
-| **Onboard LoRa mesh** | ✅ **mandatory SX1262 on every board** | ❌ | ❌ | ❌ |
-| **Universal accessory bus (BAP)** | ✅ frozen 1×6 on every SKU | partial | partial | ❌ |
-| **Built-in AI / MCP control** | ✅ (via DCENT_OS for ESP) | ❌ | ❌ | ❌ |
-| **Salvaged-ASIC economics** | ✅ captive donor stream | new chip | new chip | n/a |
-| One heatsink/case across generations | ✅ universal contract | ❌ | ❌ | n/a |
-| Form factors | Single / Quad / Hex | Single / Hex | Quad | stick |
-
-DCENT_axe is intentionally *compatible-by-convergence* with the ecosystem it admires — it shares the ESP32-S3 + BM13xx silicon language so the community's knowledge transfers — while adding the sovereignty layer (mesh + accessory bus + AI control) that turns a hobby board into a product.
+DCENT_axe is intentionally *compatible-by-convergence* with the ecosystem it admires — it reuses the ESP32-S3 + BM13xx silicon language pioneered by Bitaxe so the community's knowledge transfers — while adding the sovereignty layer (mesh + accessory bus + AI control) it aims to bring to the class. **How it actually stacks up against a Bitaxe, NerdQAxe++, or NerdMiner can only be judged once a board is fabricated and mining — so this README makes no head-to-head performance claim until then.**
 
 ---
 
@@ -123,7 +140,7 @@ Mesh is **core product DNA, not an accessory.** Every SKU carries a mandatory on
 - Off-grid fleet visibility: hashrate, temperature, and "I found a block" beacons across kilometers with no Wi-Fi/internet.
 - Owner-gated control posture (the same security stance as the rest of the DCENT line).
 
-> ⚠️ **Firmware status:** `dcentaxe-lora` is currently a host-tested **scaffold behind a default-OFF Cargo feature, not yet wired into the `dcentaxe` binary.** A non-functional "LoRa enabled" indicator would be a lying dashboard, so wiring it in is a deliberate, gated follow-up. The radio *hardware* is in the locked BOM; the *firmware integration* is on the roadmap.
+> ⚠️ **Firmware status (honest, 2026-07-12):** the mesh stack is **integrated into the `dcentaxe` binary behind a default-OFF `lora` Cargo feature** (`lora_task`, MCP tools, honesty-gated dashboard panel). Public board features (including `dcent-axe-bm1397`) do **not** enable `lora` — stock images stay radio-dark so a non-functional "LoRa enabled" UI cannot ship. Pin map is **netlist-locked 9/9** on BM1397; **live RF / multi-node relay is unproven**. The radio *hardware* is in the locked BOM; shipping mesh requires an explicit `…,lora` build + first-article RF bring-up.
 
 DCENT_axe's mesh is harmonized with its sibling [**DCENT_Raven**](https://github.com/DCentralTech) (a LoRa-mesh accessory for *existing* Bitaxes) — same silicon, opcodes, and mesh vocabulary; the only difference is wiring (Raven carries its own MCU as a BAP host; DCENT_axe puts the radio directly on the main ESP32-S3).
 
@@ -158,9 +175,9 @@ J4 is the mate for the sibling [`dcent-lan-bitaxe`](https://github.com/DCentralT
 
 DCENT_axe boards run **DCENT_OS for ESP devices**, the ESP32-S3 member of the [DCENT_OS](https://github.com/DCentralTech/DCENT_OS) family — a clean-room Rust rewrite (ESP-IDF v5.3+, GPL-3.0), **not** a fork of ESP-Miner (protocol reference only).
 
-- **World's-first built-in MCP (Model Context Protocol) server** → every board is an AI-controllable miner *and* a smart space heater.
+- **Built-in MCP (Model Context Protocol) server** (one of the first mining firmwares to embed one) → with the firmware's MCP server, every board runs as an AI-controllable miner *and* a smart space heater.
 - **9 Rust workspace crates**: `dcentaxe` (binary) + `-asic` / `-hal` / `-core` / `-bap` / `-lora` / `-mining` / `-stratum` / `-stratum-v2`.
-- **Drives** BM1397 (Max) / BM1366 (Ultra) / BM1368 (Supra) / BM1370 (Gamma/GT), with Stratum V1/V2.
+- **Drives** BM1397 (Max) / BM1366 (Ultra) / BM1368 (Supra) / BM1370 (Gamma), with Stratum V1/V2.
 - Shares **one DCENT Design Language** with the industrial DCENT_OS firmware — convergence by design, never shared code.
 
 The firmware is **owned separately** from these board designs: board changes don't touch the firmware crate, and firmware changes don't touch KiCad — unless a task explicitly crosses that boundary. For firmware work, see the DCENT_OS for ESP project.
@@ -209,7 +226,7 @@ The four *truly irreducible* Extended-feeder parts are the **TPS546, the E22 LoR
 | ASIC UART TX → chain | 17 | ASIC |
 | ASIC UART RX ← chain | 18 | ASIC |
 | ASIC reset (broadcast) | 1 | ASIC |
-| Core-buck enable | 10 (and/or 46) | VRM |
+| Core-buck enable | 10 | VRM |
 | Fan PWM / tach | 11 / 14 | fan (⚠️ keep LoRa MOSI off GPIO14) |
 | I²C SDA / SCL | 47 / 48 | TPS546, EMC2101, OLED, Qwiic |
 | Status LED (WS2812) | 4 | LED |
@@ -233,6 +250,9 @@ The swap-zone is sized to **8 × 8 mm** so the largest die in the family drops i
 | BM1370 | 32 | 7.83 × 7.03 | LQFN ~8 mm, 0.502 mm | HW version-roll | ✅ in `_geometry/` |
 | BM1398 | — | — | unpublished | SW-midstate (9-byte) | ❌ first-article-measured |
 | BM1362 | — | — | unpublished | HW version-roll (11-byte) | ❌ first-article-measured |
+| **KF1950** (MicroBT) | 55 (incl. EP) | ~7.8 mm | K-series QFN (8 nm) | **MicroBT K-series, 6 Mbaud — RE held** | ✅ ref (BitshokaNini) in `_geometry/` |
+
+> **KF1950 is the first non-Bitmain SKU** — MicroBT / WhatsMiner K-series silicon (chip ID ~`0x1950`, Samsung 8 nm, 6 Mbaud UART), bootstrapped from the open-source [BitshokaNini V1.1](https://github.com/kuenrg153/BitshokaNini_V1.1). It is a **firmware research target**: DCENT_OS-for-ESP has only Bitmain BM13xx drivers. D-Central already holds the KF1950 protocol RE and an (untested) industrial driver, so the remaining gap is the **ESP32 port (at 6 Mbaud) + a known zero-nonce blocker** — not RE from scratch. See [`dcent-axe-KF1950/`](dcent-axe-KF1950/).
 
 **Per-chip swap-zone rules:** EP centroid fixed at the heatsink-pattern centre · windowed EP paste ~50–70% (never 100% flood) · tented/epoxy-filled via-in-pad stitch · hot-air keep-out ring protecting the ESP32-S3 + LoRa modules · ASIC marked **DNP / excluded from the JLCPCB CPL** on every SKU. Full contract: [`UNIVERSAL_MECHANICAL_CONTRACT.md`](UNIVERSAL_MECHANICAL_CONTRACT.md) §1.
 
@@ -258,7 +278,7 @@ DCENT_axe is **cheapest-fully-JLCPCB-assembled except the ASIC** — which D-Cen
 
 **The salvage moat is the cost advantage.** D-Central has repaired 2,500+ miners; its captive stream of dead S17/T17 hashboards yields graded BM1397 dies at ~$0–2 each versus $12–50 for new chips — turning industrial e-waste into home space heaters. **Chip-generation choice dominates chip count** (4× BM1370 beats 6× BM1366 on TH/s, J/TH, and assembly), so the line leads with the cheapest, deepest-salvage chip and scales up.
 
-> ⚠️ Every cost figure in this repo is a worked estimate and **needs a live JLCPCB quote before the BOM and geometry are locked.** Full DFM strategy, panelization, feeder economics, and the cost framework: dossier doc 04 (linked below).
+> ⚠️ Every cost figure in this repo is a worked estimate and **needs a live JLCPCB quote before the BOM and geometry are locked.** The DFM strategy, panelization, feeder economics, and cost framework are summarized in [`UNIVERSAL_BOM_LOCK.md`](UNIVERSAL_BOM_LOCK.md).
 
 ---
 
@@ -298,15 +318,17 @@ dcent-axe/
 ├── COMMON_PLATFORM_SCHEMATIC_SKELETON.md  ← shared electrical platform (blocks, nets, GPIO map)
 ├── UNIVERSAL_BOM_LOCK.md                  ← locked LCSC parts + certification analysis
 ├── PHASE0_READINESS.md                    ← toolchain go/no-go checklist
+├── BOARD_VERSION_REGISTRY.md              ← the 9### ("over 9000") board-version namespace, claimed per SKU
 ├── _geometry/                             ← KiCad-read dims + corrected ASIC footprints + outlines
 │   ├── GEOMETRY_PACK.md
-│   └── footprints/                        ← BM1397 (corrected) + BM1366/68/70
+│   └── footprints/                        ← BM1397 (corrected) + BM1366/68/70 + KF1950 (ref)
 ├── dcent-axe-BM1397/                      ← LEAD board (Single/Quad/Hex) — scaffolded + scripts/
 ├── dcent-axe-BM1368/                      ← next SKU to build out
-└── dcent-axe-{BM1398,BM1366,BM1370,BM1362}/  ← future SKU placeholders
+├── dcent-axe-{BM1398,BM1366,BM1370,BM1362}/  ← scaffolded SKU placeholders (CLAUDE/docs/hardware)
+└── dcent-axe-KF1950/                      ← MicroBT/WhatsMiner SKU (BitshokaNini ref vendored) — research target
 ```
 
-The full **hardware-fork dossier** (the deep reference behind every decision — ecosystem analysis, chip/donor matrix, board specs, JLCPCB cost/DFM, sovereignty catalog, firmware plan, roadmap, LoRa-RF addendum, and the Ember One BM1362 reference) lives at `docs/dev/2026-06-25-dcent-axe-hardware-fork/`.
+The binding design rationale behind every decision — the mechanical, electrical, and BOM contracts, the geometry pack, and the certification analysis — lives in the contract documents in this repository: [`UNIVERSAL_MECHANICAL_CONTRACT.md`](UNIVERSAL_MECHANICAL_CONTRACT.md), [`COMMON_PLATFORM_SCHEMATIC_SKELETON.md`](COMMON_PLATFORM_SCHEMATIC_SKELETON.md), [`UNIVERSAL_BOM_LOCK.md`](UNIVERSAL_BOM_LOCK.md), and [`_geometry/GEOMETRY_PACK.md`](_geometry/GEOMETRY_PACK.md).
 
 ---
 
@@ -324,26 +346,23 @@ dcent-axe-BM1397/scripts/run_freerouting.ps1 -MaxPasses 30
 
 **KiCad discipline (load-bearing):** the schematic is the source of truth · snapshot the PCB before every MCP op · **hand-route the RF feedline and controlled-impedance nets — never autoroute the SX1262 feedline.**
 
-Firmware (host-testable crates, on the [DCENT_OS for ESP](https://github.com/DCentralTech/DCENT_OS) workspace):
-
-```bash
-cargo test -p dcentaxe-lora --target x86_64-pc-windows-msvc   # mock SPI/GPIO host tests
-# Full firmware image needs the xtensa-esp32s3-espidf toolchain (not host-buildable).
-```
+Firmware tests and image-build notes live in the [DCENT_OS for ESP devices](https://github.com/DCentralTech/DCENT_OS) project; this hardware project
+does not gate firmware builds.
 
 ---
 
-## 🌐 The D-Central open-source ecosystem
+## The D-Central open-source Bitcoin mining ecosystem
 
-DCENT_axe is the home/micro-miner corner of a broader open-source mining stack:
+All under one roof at **[github.com/DCentralTech](https://github.com/DCentralTech)** — decentralize
+every layer: mining, tools, hardware, communication.
 
-- **[DCENT_OS](https://github.com/DCentralTech/DCENT_OS)** — open-source firmware for industrial Antminers (S9→S21) *and* the ESP32-S3 firmware that runs on DCENT_axe.
-- **[DCENT_Toolbox](https://github.com/DCentralTech/DCENT_Toolbox)** — the local-first CLI to scan, unlock, audit, flash, and prove across mining hardware.
-- **DCENT_Raven** — a LoRa-mesh accessory for *existing* Bitaxes (same silicon and mesh vocabulary as DCENT_axe).
-- **DCENT_LAN_Bitaxe** — a solderless W5500 Ethernet add-on that mates with the frozen BAP (J4) header.
-- **DCENT Expansion Pack** — open-hardware ESP32 Wi-Fi/OLED/temperature bridge.
-
-All under one roof at **[github.com/DCentralTech](https://github.com/DCentralTech)**.
+- **[DCENT_OS](https://github.com/DCentralTech/DCENT_OS)** — open-source mining firmware for industrial
+  Antminers (S9→S21) and ESP32 Bitaxe-class miners (Avalon + WhatsMiner scaffolded).
+- **[DCENT_Toolbox](https://github.com/DCentralTech/DCENT_Toolbox)** — the open-source bench tool: scan,
+  unlock, audit, flash, and prove — from your own machine.
+- **[DCENT_axe](https://github.com/DCentralTech/DCENT_axe)** — open-hardware Bitaxe-class boards
+  (Solo / Quad / Hex) with integrated LoRa mesh.
+- **[DCENT_Raven](https://github.com/DCentralTech/DCENT_Raven)** — LoRa-mesh accessory for any Bitaxe.
 
 ---
 
@@ -378,12 +397,15 @@ DCENT_axe is that philosophy in silicon: **home miners deserve hardware they can
 
 > *Stack sats. Heat your home. Own your hardware. Send a raven.*
 
+## Support this work
+
+If DCENT_axe is useful to you, please consider funding continued open-source development:
+**[d-central.tech/fund](https://d-central.tech/fund/)** (Stripe + BTCPay).
+
 ---
 
 <div align="center">
 
-**Topics / keywords:** `bitcoin` `bitcoin-mining` `open-source-miner` `open-hardware` `bitaxe` `bitaxe-alternative` `diy-bitcoin-miner` `asic-miner` `solo-mining` `lottery-mining` `space-heater` `bm1397` `bm1366` `bm1368` `bm1370` `bm1362` `esp32-s3` `lora` `sx1262` `lora-mesh` `off-grid` `kicad` `jlcpcb` `cern-ohl-s` `salvaged-asic` `nerdqaxe` `dcent` `d-central` `rust-firmware` `mcp`
-
-Built with ⚡ by [D-Central Technologies](https://d-central.tech/) · Laval, Québec 🇨🇦
+Built with ⚡ by [D-Central Technologies](https://d-central.tech/) · Laval, Québec 🇨🇦 · on the shoulders of [Bitaxe](https://bitaxe.org/) & [OSMU](https://osmu.wiki/)
 
 </div>
